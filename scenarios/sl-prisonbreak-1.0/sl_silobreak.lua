@@ -44,7 +44,7 @@ end
 local on_built_entity = function(event)
   local e = event.created_entity
   if e.force.name == "Smugglers" and e.name == "spidertron" then
-    e.minable = false
+    e.minable_flag = false
     
     firepos = e.position
     firepos.x = firepos.x - 0.3

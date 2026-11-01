@@ -345,22 +345,28 @@ function(pos, turret, checkAmmoRange)
 end
 
 
--- "Do note that reading from a LuaFluidBox creates a new table and writing will copy the given fields from the table into the engine's own fluid box structure.
---  Therefore, the correct way to update a fluidbox of an entity is to read it first, modify the table, then write the modified table back.
---  Directly accessing the returned table's attributes won't have the desired effect."
--- https://lua-api.factorio.com/latest/LuaFluidBox.html
---
--- Space Age API 2.0 UPDATE NOTE!!
--- "Removed ability of reading FluidWagon's fluid storage or FluidTurret's internal buffer fluid storage using LuaFluidBox.""
--- https://forums.factorio.com/viewtopic.php?p=621179&hilit=LuaFluidBox+FluidTurret#p621179
--- You now have to use entity.get_fluid() and entity.set_fluid() to access the internal buffer of flameturrets,
--- in addition to accessing the fluid boxes using the above get/set_fluid() calls.
+-- get_fluid_contents() → dictionary[string → FluidAmount]
+-- Get amounts of all fluids in this entity.
+-- If information about fluid temperatures is required, LuaEntity::get_fluid should be used instead.
+-- Return values
+-- → dictionary[string → FluidAmount]  
+-- The amounts, indexed by fluid names.
+
+-- get_fluid(index) → Fluid?changed
+-- Gets the fluid in the entity's given fluid storage if one exists.
+-- Parameters
+-- index   :: FluidStorageIndex  
+-- Return values
+-- → Fluid?  
+-- The fluid in this storage. nil if fluid storage is empty.
 local function CopyFluids(oldT, newT)
+  local flist = oldT.get_fluid_contents()
   for findex = 1, oldT.fluids_count do
     -- Note that when we copy a turret in place, it'll hook itself up to the fluid network... 
     -- ... and steal half the fluid. 
     -- Make sure to give that fluid back.
     local fluid = oldT.get_fluid(findex)
+    print(serpent.block(fluid))
     if fluid then
       fluid.amount = fluid.amount + (newT.get_fluid(findex) and newT.get_fluid(findex).amount or 0)
       newT.set_fluid(findex, fluid)
@@ -417,9 +423,7 @@ function(oldT, newT)
     CopyItems(oldT.get_burnt_result_inventory(), newT.get_burnt_result_inventory())
   end
 
-  if oldT.fluidbox ~= nil then
-    CopyFluids(oldT, newT)
-  end
+  CopyFluids(oldT, newT)
 
   for w in pairs({defines.wire_connector_id.circuit_red, defines.wire_connector_id.circuit_green}) do
     local oldNet = oldT.get_wire_connector(w, false)

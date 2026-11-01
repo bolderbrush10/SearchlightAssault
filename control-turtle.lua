@@ -429,7 +429,7 @@ export.RespawnBrokenTurtle = function(g)
   end
 
   if g.light.name == d.searchlightSafeName then
-    g.turtle.active = false
+    g.turtle.disabled_by_script = true
     g.light.shooting_target = g.spotter
     return true
   end

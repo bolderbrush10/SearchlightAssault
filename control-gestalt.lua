@@ -204,7 +204,7 @@ local function BoostFriends(gestalt, spottedFoe)
        -- Arc-turrets like the flamethrower will assign themselves a target they can't reach, like worms...
        -- This means they never clear their shooting target on their own, so we'll try to clear it here and 
        -- in CheckAmmoElectricNeeds
-      tu.turret.active = false
+      tu.turret.disabled_by_script = true
       tu.turret.shooting_target = nil
       cu.Boost(tu, spottedFoe)
     end
@@ -237,7 +237,7 @@ local function EnterAlarmMode(g, spottedFoe)
 
   -- No need to keep firing the spotter while we're targeting a foe
   -- (in fact, we don't want it to fire and kick us back to warn mode)
-  g.spotter.active = false
+  g.spotter.disabled_by_script = true
 
   r.setRelation(storage.FoeGestaltRelations, spottedFoe.unit_number, g.gID, spottedFoe)
 
@@ -271,7 +271,7 @@ local function EnterWarnMode(g, escapedFoe)
     g.light.orientation = val
   end
 
-  g.spotter.active = true
+  g.spotter.disabled_by_script = false
 
   -- If the spotter doesn't fire again by this time,
   -- we'll go back to safe mode
@@ -298,7 +298,7 @@ local function EnterSafeMode(g)
 
   SpawnSafeLight(g)
 
-  g.turtle.active = false
+  g.turtle.disabled_by_script = true
   g.light.shooting_target = g.spotter
 
   cs.ProcessSafeSignals(g)
@@ -310,7 +310,7 @@ end
 
 
 local function EnterSafeModeSync(g)
-  g.turtle.active = false
+  g.turtle.disabled_by_script = true
   local light = g.light
   light.shooting_target = g.spotter
 
@@ -351,7 +351,7 @@ export.CheckElectricNeeds = function()
 
   for _, g in pairs(storage.check_power) do
     if g.light.valid and g.signal.valid then
-      g.turtle.active = g.light.energy > 0
+      g.turtle.disabled_by_script = g.light.energy <= 0
     else
       -- Something nuked our mod's searchlight, gotta remove it now
       -- (It should be safe in lua to remove from a table while iterating)
@@ -634,7 +634,7 @@ export.CheckSync = function(gIDs)
       local light = g.light
       -- The light will be renabled in a few ticks in EnterSafeMode() by the spawn(), don't worry
       if light.orientation > 0.2 and light.orientation < 0.3 then
-        light.active = false
+        light.disabled_by_script = true
       end
     end
   end

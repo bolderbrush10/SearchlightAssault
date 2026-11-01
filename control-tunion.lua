@@ -224,7 +224,7 @@ local function AmplifyRange(tunion, foe)
   -- (albeit with a new unit_number...))
   -- On the other hand, what if the other mod has its own hidden entities
   -- mapped to what we're destroying? We're messing up their unit_number too...
-  -- Would we be better off just setting active=false on the original entity
+  -- Would we be better off just setting disabled_by_script=true on the original entity
   -- and somehow hiding it / synchronizing its movement & firing animations?
 
   newT.shooting_target = foe
@@ -245,7 +245,7 @@ local function DeamplifyRange(tunion)
   -- Otherwise, its script effect will crash when it tries to look for the turret
   -- we're about to destroy()
   if turret.shooting_target then
-    turret.active = false
+    turret.disabled_by_script = true
     storage.deferred_unboosts[tunion.tuID] = tunion
     return nil
   end
@@ -320,7 +320,7 @@ export.CheckAmmoElectricNeeds = function()
 
       -- Not sure if can always happen in the same tick as above if case
       if turret.shooting_target == nil then
-        turret.active = true
+        turret.disabled_by_script = false
         if DeamplifyRange(tu) ~= nil then
           storage.deferred_unboosts[tuID] = nil
         end
@@ -548,7 +548,7 @@ export.UnBoost = function(tunion)
   tunion.foe = nil
 
   if tunion.turret and tunion.turret.valid then
-    tunion.turret.active = true
+    tunion.turret.disabled_by_script = false
   end
 
   if tunion.boostAnimation then
