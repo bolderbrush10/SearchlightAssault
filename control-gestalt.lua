@@ -193,6 +193,11 @@ local function BoostFriends(gestalt, spottedFoe)
 
   for tID, _ in pairs(r.getRelationLHS(gtRelations, gestalt.gID)) do
     local tu = storage.tunions[tID]
+
+    if tu and storage.blockList[tu.turret.name] ~= nil then
+      return -- Don't try boosting / disabling_by_script turrets which are in the blocklist
+    end
+
     if not tu then
       -- Don't ask me how this happens, never happened before the SpaceAge 2.0 api
       table.insert(repair, tID)

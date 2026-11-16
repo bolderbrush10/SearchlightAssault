@@ -377,6 +377,13 @@ end
 
 local function CopyItems(oldTinv, newTinv)
 
+  -- Apparently one of these clauses happens with some combination of mods?
+  if oldTinv == nil or newTInv == nil then
+    return
+  elseif #oldTinv ~= #newTInv then
+    return
+  end
+
   for boxindex = 1, #oldTinv do
     local oldStack = oldTinv[boxindex]
     local newStack = newTinv[boxindex]
