@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.3.28
+Date: 2026-11-27
+  Changes:
+    - Minor bugfixes
+    - Compatability fix for Auto Ammo Configurator
+    - Compatability fix for Turret Blacklist
+---------------------------------------------------------------------------------------------------
 Version: 2.3.27
 Date: 2026-11-15
   Changes:
