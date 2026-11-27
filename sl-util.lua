@@ -29,7 +29,7 @@ local bufferedRange = d.searchlightRange - (d.searchlightSpotRadius)
 u.EndsWith =
 function(str, suffix)
   -- A neat trick to see if a string ends with a given suffix
-  return str:sub(-#suffix) == suffix
+  return string.sub(str, -#suffix) == suffix
 end
 
 
@@ -366,7 +366,6 @@ local function CopyFluids(oldT, newT)
     -- ... and steal half the fluid. 
     -- Make sure to give that fluid back.
     local fluid = oldT.get_fluid(findex)
-    print(serpent.block(fluid))
     if fluid then
       fluid.amount = fluid.amount + (newT.get_fluid(findex) and newT.get_fluid(findex).amount or 0)
       newT.set_fluid(findex, fluid)
@@ -378,9 +377,9 @@ end
 local function CopyItems(oldTinv, newTinv)
 
   -- Apparently one of these clauses happens with some combination of mods?
-  if oldTinv == nil or newTInv == nil then
+  if oldTinv == nil or newTinv == nil then
     return
-  elseif #oldTinv ~= #newTInv then
+  elseif #oldTinv ~= #newTinv then
     return
   end
 

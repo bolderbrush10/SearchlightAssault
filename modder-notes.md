@@ -63,3 +63,6 @@ TODO scrollwheel on a number box increments/decrements it
 TODO - Added LuaEntity::get_signals_changed().
      - Fixed that enabling light occlusion disabled light rendering for all blend modes except "normal" (premultiplied alpha) blending. (https://forums.factorio.com/132555 and https://forums.factorio.com/135903)
      - Removed LuaPlayer::spectator because it did nothing.
+     - LuaPlayer::opened supports LuaRecord. on_gui_opened and on_gui_closed provide record when opening records.
+     - Added LuaRenderObject::animation_frame read/write and the animation_frame parameter to LuaRendering::draw_animation.
+      ^ This is a BIG ONE. How close are we to being able to wipe out the safe-mode sync turret spin function?

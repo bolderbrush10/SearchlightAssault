@@ -185,10 +185,21 @@ local function MakeTechBoost(turrets)
   end
 end
 
+-- I would prefer to do this in data-updates.lua, but jokers keep putting their code in data-final-fixes
+local function BoostInventorySlots(turrets)
+  for _, t in pairs(turrets) do
+    local basename = GetBaseName(t.name)
+    if basename then
+      t.inventory_size = turrets[basename].inventory_size
+    end
+  end
+end
+
 MakeAmmoBoost(data.raw["ammo"])
 MakeTechBoost(data.raw["ammo-turret"])
 MakeTechBoost(data.raw["fluid-turret"])
 MakeTechBoost(data.raw["electric-turret"])
+BoostInventorySlots(data.raw["ammo-turret"])
 
 -- Reset collision layers since combining Jetpack and Combat Mechanics Overhaul
 -- will mess up our hidden entities
