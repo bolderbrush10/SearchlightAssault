@@ -66,3 +66,5 @@ TODO - Added LuaEntity::get_signals_changed().
      - LuaPlayer::opened supports LuaRecord. on_gui_opened and on_gui_closed provide record when opening records.
      - Added LuaRenderObject::animation_frame read/write and the animation_frame parameter to LuaRendering::draw_animation.
       ^ This is a BIG ONE. How close are we to being able to wipe out the safe-mode sync turret spin function?
+     - Fixed that script rendering using 'use_target_orientation' on units didn't follow the visual orientation.
+      ^ Did this affect anything we were doing?
